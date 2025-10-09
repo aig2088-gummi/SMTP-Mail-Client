@@ -1,55 +1,52 @@
 from socket import *
 
 def smtp_client(port=1025, mailserver='127.0.0.1'):
-    msg = "\r\n My message"
+    msg = "\r\nHello!"
     endmsg = "\r\n.\r\n"
 
-    # Create socket and connect
+    # Create TCP socket
     clientSocket = socket(AF_INET, SOCK_STREAM)
     clientSocket.connect((mailserver, port))
 
-    # Receive server greeting
+    # Read greeting from server
     recv = clientSocket.recv(1024).decode()
-    print(recv)
+    #print("Server:", recv)
+    if recv[:3] != '220':
+     #   print("Error: 220 reply not received from server.")
 
-    # HELO command
-    heloCommand = "HELO Alice\r\n"
-    clientSocket.send(heloCommand.encode())
+    # Send HELO command
+    clientSocket.sendall(b'HELO Alice\r\n')
     recv1 = clientSocket.recv(1024).decode()
-    print(recv1)
+   # print("Server:", recv1)
 
-    # MAIL FROM
-    mailFrom = "MAIL FROM:<alice@example.com>\r\n"
-    clientSocket.send(mailFrom.encode())
+    # Send MAIL FROM command
+    clientSocket.sendall(b'MAIL FROM:<alice@localhost>\r\n')
     recv2 = clientSocket.recv(1024).decode()
-    print(recv2)
+   #print("Server:", recv2)
 
-    # RCPT TO
-    rcptTo = "RCPT TO:<bob@example.com>\r\n"
-    clientSocket.send(rcptTo.encode())
+    # Send RCPT TO command
+    clientSocket.sendall(b'RCPT TO:<bob@localhost>\r\n')
     recv3 = clientSocket.recv(1024).decode()
-    print(recv3)
+   #print("Server:", recv3)
 
-    # DATA
-    dataCmd = "DATA\r\n"
-    clientSocket.send(dataCmd.encode())
+    # Send DATA command
+    clientSocket.sendall(b'DATA\r\n')
     recv4 = clientSocket.recv(1024).decode()
-    print(recv4)
+    #print("Server:", recv4)
 
-    # Send message
-    clientSocket.send(msg.encode())
-    clientSocket.send(endmsg.encode())
+    # Send message data
+    clientSocket.sendall(msg.encode())
+    clientSocket.sendall(endmsg.encode())
     recv5 = clientSocket.recv(1024).decode()
-    print(recv5)
+    #print("Server:", recv5)
 
-    # QUIT
-    quitCmd = "QUIT\r\n"
-    clientSocket.send(quitCmd.encode())
+    # Send QUIT command
+    clientSocket.sendall(b'QUIT\r\n')
     recv6 = clientSocket.recv(1024).decode()
-    print(recv6)
+    #print("Server:", recv6)
 
-    # Close connection
     clientSocket.close()
 
 if __name__ == '__main__':
-    smtp_client(1025, '127.0.0.1')
+    smtp_client()
+
