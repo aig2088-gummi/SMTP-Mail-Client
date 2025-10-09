@@ -11,7 +11,7 @@ def smtp_client(port=1025, mailserver='127.0.0.1'):
     # Read greeting from server
     recv = clientSocket.recv(1024).decode()
     #print("Server:", recv)
-    if recv[:3] != '220':
+    #if recv[:3] != '220':
      #   print("Error: 220 reply not received from server.")
 
     # Send HELO command
